@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OutfitSwipe – Discover</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<a class="logo" href="#">Swipe<span>Your<span>Outfit</span></span></a>
+<button class="filter" aria-label="Kleidungsart wählen" aria-expanded="false">☰</button>
+</header>
+<div class="types" hidden>
+<button type="button" class="active">Alle Teile</button>
+<button type="button">Hose</button>
+<button type="button">Jacke</button>
+<button type="button">Pullover</button>
+<button type="button">Shirt</button>
+<button type="button">Kleid</button>
+<button type="button">Schuhe</button>
+</div>
+ 
+<main>
+<p class="eyebrow">FINDE DEINEN STYLE</p>
+<h1>Entdecke Kleidung</h1>
+<p class="intro">Swipe dich durch und speichere deine Favoriten.</p>
+ 
+<nav class="categories" aria-label="Outfit-Kategorien">
+<a class="active" href="#">Alle</a>
+<a href="#">Casual</a>
+<a href="#">Streetwear</a>
+<a href="#">Business</a>
+<a href="#">Minimalistisch</a>
+</nav>
+ 
+<section class="swipe-area" aria-label="Kleidungsstück-Vorschlag">
+<article class="outfit-card">
+<img src="https://www.wolle-roedel.com/media/ae/1b/35/1769464836/1388648-906015_27_ML_Q_1.jpg">
+<span class="counter">01 / 20</span>
+<div class="caption"></div>
+</article>
+<div class="actions">
+<button class="action reject" aria-label="Gefällt mir nicht">×</button>
+<button class="action like" aria-label="Gefällt mir">♥</button>
+</div>
+<p class="hint">Wische nach links oder rechts, um zu entscheiden.</p>
+</section>
+</main>
+ 
+<nav class="bottom-nav" aria-label="Hauptnavigation">
+<a class="selected" href="#"><span class="nav-icon">⌂</span>Startseite</a>
+<a href="#"><span class="nav-icon">♡</span>Favoriten</a>
+<a href="#"><span class="nav-icon">♙</span>Profil</a>
+</nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
