@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anmelden – Swipe your style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/formularseite.css">
+</head>
+<body>
+<main class="formularseite">
+  <a class="zurueck" href="index.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    Zurück
+  </a>
+
+  <h1 class="formularseite__titel">Anmelden</h1>
+
+  <!-- Platzhalter: Noch keine echte Anmeldung. Das Formular führt direkt zu Discover.
+       Die Felder haben bewusst noch kein name-Attribut, damit beim Absenden
+       nichts (vor allem kein Passwort) in der URL landet. -->
+  <form class="formularseite__formular" id="anmelden-formular" action="discover.html" method="get">
+    <label class="feld">
+      E-Mail
+      <input class="feld__eingabe" type="email" placeholder="name@beispiel.de" autocomplete="email">
+    </label>
+    <label class="feld">
+      Passwort
+      <input class="feld__eingabe" type="password" placeholder="Dein Passwort" autocomplete="current-password">
+    </label>
+  </form>
+
+  <div class="formularseite__aktionen">
+    <button class="button button--primaer" type="submit" form="anmelden-formular">Anmelden</button>
+    <p class="formularseite__hinweis">Noch kein Konto? <a href="registrieren.html">Registrieren</a></p>
+  </div>
+</main>
+</body>
+</html>

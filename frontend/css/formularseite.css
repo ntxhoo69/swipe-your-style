@@ -1,0 +1,54 @@
+/* Formularseiten: Registrieren, Anmelden (gleiches Layout im Mockup) – mobile zuerst, Referenz 390 × 844 px */
+
+.formularseite {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 16px clamp(16px, 6vw, 24px) 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formularseite__titel {
+  margin: 0;
+  font-size: clamp(24px, 7.2vw, 28px);
+  font-weight: 700;
+}
+
+.formularseite__formular {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formularseite__aktionen {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formularseite__hinweis {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--farbe-text-leise);
+}
+
+.formularseite__hinweis a {
+  font-weight: 600;
+}
+
+/* Desktop: Inhalt mittig, Button direkt unter dem Formular */
+@media (min-width: 768px) and (min-height: 700px) {
+  .formularseite {
+    justify-content: center;
+  }
+
+  .formularseite__aktionen {
+    margin-top: 8px;
+  }
+}

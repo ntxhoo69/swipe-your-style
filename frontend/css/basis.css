@@ -1,0 +1,160 @@
+/* Swipe your style – gemeinsame Grundlagen (Design-Tokens, Typografie, Buttons) */
+
+:root {
+  --farbe-primaer: #e8452c;
+  --farbe-text: #111111;
+  --farbe-text-leise: #5b5b63;
+  --farbe-flaeche: #ffffff;
+  --farbe-karte: #f5f5f4;
+  --farbe-rahmen: #e4e4e7;
+
+  --schrift-titel: Manrope, Inter, system-ui, sans-serif;
+  --schrift-text: Inter, system-ui, sans-serif;
+
+  --radius: 15px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+  font-family: var(--schrift-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--schrift-titel);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--farbe-text);
+}
+
+/* Buttons (auch für Links, die wie Buttons aussehen) */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 1.5px solid var(--farbe-text);
+  border-radius: var(--radius);
+  font: 600 16px/1 var(--schrift-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.button--primaer {
+  background: var(--farbe-text);
+  color: #fff;
+}
+
+.button--primaer:hover {
+  background: #000;
+}
+
+.button--sekundaer {
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+}
+
+.button--sekundaer:hover {
+  background: var(--farbe-karte);
+}
+
+.button {
+  width: 100%;
+}
+
+/* Zurück-Link oben links */
+.zurueck {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.zurueck svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Formularfelder: Beschriftung über dem Eingabefeld */
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.feld__eingabe {
+  height: 48px;
+  width: 100%;
+  padding: 0 14px;
+  border: 1.5px solid var(--farbe-rahmen);
+  border-radius: var(--radius);
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+  font: 400 16px var(--schrift-text); /* 16 px verhindert Auto-Zoom auf iOS */
+}
+
+.feld__eingabe::placeholder {
+  color: #8a8a93;
+}
+
+.feld__eingabe:focus {
+  outline: none;
+  border-color: var(--farbe-text);
+}
+
+/* Checkbox mit Text daneben (z. B. Einwilligung) */
+.einwilligung {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.einwilligung__box {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--farbe-text);
+}
+
+/* Links und Buttons zu Seiten, die noch nicht umgesetzt sind:
+   ausgegraut und nicht klickbar. Das spätere Ziel steht in data-ziel.
+   Zum Freischalten: Klasse ist-geplant und aria-disabled entfernen, data-ziel → href. */
+.ist-geplant {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: default;
+}
+
+.button:focus-visible,
+.einwilligung__box:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--farbe-primaer);
+  outline-offset: 2px;
+}

@@ -1,0 +1,384 @@
+/* Discover (Mockup „Discover“) */
+
+.discover {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px clamp(16px, 6vw, 24px) 20px;
+}
+
+.discover__titel {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.discover__hinweis {
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 13px;
+  color: var(--farbe-text-leise);
+}
+
+/* ---------- Kartenstapel ---------- */
+
+.stapel {
+  position: relative;
+  flex: 1;
+  min-height: 160px;
+}
+
+.karte {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  border: 1.5px solid var(--farbe-rahmen);
+  border-radius: var(--radius);
+  background: var(--farbe-karte);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.karte.ist-gezogen {
+  cursor: grabbing;
+}
+
+.karte--naechste {
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+.karte[hidden] {
+  display: none;
+}
+
+.karte__bild-button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+}
+
+.karte__bild {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.karte__zaehler {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.karte__stempel {
+  position: absolute;
+  top: 56px;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.karte__stempel--merken {
+  left: 16px;
+  background: #c93518; /* dunkleres Koralle: weißer Text bleibt gut lesbar */
+  transform: rotate(-10deg);
+}
+
+.karte__stempel--verwerfen {
+  right: 16px;
+  background: var(--farbe-text);
+  transform: rotate(10deg);
+}
+
+.karte__info {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: var(--farbe-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.karte__name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.karte__preis {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Leerer Stapel */
+.stapel__leer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  border: 1.5px solid var(--farbe-rahmen);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.stapel__leer[hidden] {
+  display: none;
+}
+
+.stapel__leer h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.stapel__leer p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--farbe-text-leise);
+}
+
+/* ---------- Buttons Verwerfen / Merken ---------- */
+
+.aktionen {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.aktion {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.aktion:active {
+  transform: scale(0.94);
+}
+
+.aktion:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.aktion svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.aktion--verwerfen {
+  border: 1.5px solid var(--farbe-text);
+  background: #fff;
+  color: var(--farbe-text);
+}
+
+.aktion--verwerfen svg {
+  stroke-width: 2.2;
+}
+
+.aktion--merken {
+  border: 1.5px solid var(--farbe-primaer);
+  background: var(--farbe-primaer);
+  color: #fff;
+}
+
+.aktion--merken svg {
+  stroke-width: 2;
+}
+
+.aktion:focus-visible,
+.karte__info:focus-visible,
+.karte__bild-button:focus-visible {
+  outline: 3px solid var(--farbe-primaer);
+  outline-offset: 2px;
+}
+
+/* Kurze Bildschirme: kleinere Buttons und Abstände, damit die Karte Platz behält */
+@media (max-height: 640px) {
+  .discover {
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 12px;
+  }
+
+  .discover__titel {
+    font-size: 20px;
+  }
+
+  .aktion {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* ---------- Bildvorschau ---------- */
+
+.vorschau {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0 28px;
+  background: rgba(17, 17, 17, 0.97);
+  color: #fff;
+}
+
+.vorschau[hidden] {
+  display: none;
+}
+
+.vorschau__kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.vorschau__zaehler {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.vorschau svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vorschau__schliessen {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+}
+
+.vorschau__buehne {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.vorschau__bild {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.vorschau__pfeil {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--farbe-text);
+  cursor: pointer;
+}
+
+.vorschau__pfeil--zurueck {
+  left: 12px;
+}
+
+.vorschau__pfeil--weiter {
+  right: 12px;
+}
+
+.vorschau__leiste {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px;
+}
+
+.vorschau__miniatur {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  overflow: hidden;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.vorschau__miniatur.ist-aktiv {
+  border-color: #fff;
+  opacity: 1;
+}
+
+.vorschau__miniatur img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.vorschau button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}

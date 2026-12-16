@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover – Swipe your style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/discover.css">
+</head>
+<body>
+<div class="app">
+  <main class="discover">
+    <h1 class="discover__titel">SwipeYourStyle</h1>
+
+    <section class="stapel" aria-label="Outfit-Vorschläge">
+      <!-- Leerer Stapel (UC05: Hinweis, wenn alles geswipt ist) -->
+      <div class="stapel__leer" id="stapel-leer" hidden>
+        <h2>Alles durchgeswipt</h2>
+        <p id="stapel-zusammenfassung"></p>
+        <a class="button button--primaer ist-geplant" data-ziel="favoriten.html" aria-disabled="true">Zu den Favoriten</a>
+        <button class="button button--sekundaer" type="button" id="neu-starten">Nochmal von vorn</button>
+      </div>
+
+      <!-- Nächstes Outfit, liegt hinter der aktuellen Karte -->
+      <div class="karte karte--naechste" id="karte-naechste" aria-hidden="true">
+        <img class="karte__bild" alt="">
+        <span class="karte__zaehler"></span>
+        <div class="karte__info">
+          <span class="karte__name"></span>
+          <span class="karte__preis"></span>
+        </div>
+      </div>
+
+      <!-- Aktuelles Outfit: wischen oder Buttons nutzen -->
+      <article class="karte" id="karte-aktuell">
+        <button class="karte__bild-button" type="button" aria-label="Bildvorschau öffnen">
+          <img class="karte__bild" alt="">
+        </button>
+        <span class="karte__zaehler"></span>
+        <span class="karte__stempel karte__stempel--merken" aria-hidden="true">Merken</span>
+        <span class="karte__stempel karte__stempel--verwerfen" aria-hidden="true">Verwerfen</span>
+        <!-- Später: Link zum Outfit-Detail (F11). Bis dahin öffnet es die Bildvorschau. -->
+        <button class="karte__info" type="button">
+          <span class="karte__name"></span>
+          <span class="karte__preis"></span>
+        </button>
+      </article>
+    </section>
+
+    <div class="aktionen">
+      <button class="aktion aktion--verwerfen" type="button" id="verwerfen" aria-label="Verwerfen">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button class="aktion aktion--merken" type="button" id="merken" aria-label="Merken">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+      </button>
+    </div>
+    <p class="discover__hinweis">Nach links wischen = verwerfen · nach rechts = merken</p>
+  </main>
+
+  <nav class="navigation" aria-label="Hauptnavigation">
+    <a class="navigation__link navigation__link--aktiv" href="discover.html" aria-current="page">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path class="gefuellt" d="M5 10v10h14V10"/></svg>
+      Discover
+    </a>
+    <a class="navigation__link ist-geplant" data-ziel="favoriten.html" aria-disabled="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+      Favoriten
+    </a>
+    <a class="navigation__link ist-geplant" data-ziel="profil.html" aria-disabled="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Profil
+    </a>
+  </nav>
+
+  <!-- Bildvorschau: Outfit und alle Teile -->
+  <div class="vorschau" id="vorschau" role="dialog" aria-modal="true" aria-label="Bildvorschau" hidden>
+    <div class="vorschau__kopf">
+      <span class="vorschau__zaehler" id="vorschau-zaehler"></span>
+      <button class="vorschau__schliessen" type="button" id="vorschau-schliessen" aria-label="Vorschau schließen">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="vorschau__buehne">
+      <img class="vorschau__bild" id="vorschau-bild" alt="">
+      <button class="vorschau__pfeil vorschau__pfeil--zurueck" type="button" id="vorschau-zurueck" aria-label="Vorheriges Bild">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="vorschau__pfeil vorschau__pfeil--weiter" type="button" id="vorschau-weiter" aria-label="Nächstes Bild">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="vorschau__leiste" id="vorschau-leiste"></div>
+  </div>
+</div>
+<script src="js/discover.js"></script>
+</body>
+</html>
