@@ -1,0 +1,14 @@
+# Zeilenenden automatisch normalisieren
+* text=auto
+
+# Binärdateien nie verändern
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.webp    binary
+*.ico     binary
+*.drawio  -text
+*.dll     binary
+*.exe     binary

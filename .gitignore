@@ -1,0 +1,31 @@
+# .NET Build-Ausgaben
+bin/
+obj/
+*.user
+*.suo
+*.rsuser
+*.userprefs
+
+# IDEs
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.DotSettings.user
+
+# Lokale Konfiguration und Geheimnisse
+appsettings.*.local.json
+*.env
+.env
+
+# Logs und Tests
+*.log
+TestResults/
+
+# Frontend-Abhängigkeiten (falls später npm dazukommt)
+node_modules/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
