@@ -1,0 +1,99 @@
+/* Startseite (Mockup „Startseite“)
+   Mobile zuerst: Referenz ist das Mockup mit 390 × 844 px.
+   Größen skalieren mit der Bildschirmbreite (clamp), damit nichts überläuft. */
+
+.start {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(32px, 8vh, 64px) clamp(16px, 6vw, 24px) 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-x: hidden;
+}
+
+.start__marke {
+  min-height: min(340px, 40vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 5vw, 20px);
+}
+
+.start__logo {
+  /* 180 px bei 390 px Breite, auf kleinen Geräten entsprechend kleiner */
+  width: clamp(88px, 46vw, 180px);
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 22vh;
+  fill: none;
+  stroke-width: 14;
+  stroke-linejoin: round;
+}
+
+.start__logo-dunkel {
+  stroke: var(--farbe-text);
+}
+
+.start__logo-akzent {
+  stroke: var(--farbe-primaer);
+}
+
+.start__titel {
+  margin: 0;
+  /* 42 px bei 390 px Breite */
+  font-size: clamp(22px, 10.5vw, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.start__titel span {
+  color: var(--farbe-primaer);
+}
+
+.start__text {
+  margin: 0;
+  font-size: clamp(15px, 4.4vw, 17px);
+  line-height: 1.45;
+  text-align: center;
+  color: var(--farbe-text-leise);
+}
+
+.start__aktionen {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.start__fuss {
+  text-align: center;
+  font-size: 13px;
+  color: var(--farbe-text-leise);
+}
+
+.start__fuss a {
+  color: var(--farbe-text-leise);
+}
+
+/* Desktop: Inhalt mittig, Buttons direkt unter dem Text statt am unteren Rand */
+@media (min-width: 768px) and (min-height: 700px) {
+  .start {
+    justify-content: center;
+    padding-top: 48px;
+  }
+
+  .start__aktionen {
+    margin-top: 16px;
+  }
+
+  .start__fuss {
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konto erstellen – Swipe your style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/formularseite.css">
+</head>
+<body>
+<main class="formularseite">
+  <a class="zurueck" href="index.html">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    Zurück
+  </a>
+
+  <h1 class="formularseite__titel">Konto erstellen</h1>
+
+  <!-- Platzhalter: Noch keine echte Registrierung. Das Formular führt direkt zu Discover.
+       Die Felder haben bewusst noch kein name-Attribut, damit beim Absenden
+       nichts (vor allem kein Passwort) in der URL landet. -->
+  <form class="formularseite__formular" id="registrieren-formular" action="discover.html" method="get">
+    <label class="feld">
+      Name
+      <input class="feld__eingabe" type="text" placeholder="Dein Name" autocomplete="name">
+    </label>
+    <label class="feld">
+      E-Mail
+      <input class="feld__eingabe" type="email" placeholder="name@beispiel.de" autocomplete="email">
+    </label>
+    <label class="feld">
+      Passwort
+      <input class="feld__eingabe" type="password" placeholder="Mindestens 8 Zeichen" autocomplete="new-password">
+    </label>
+    <!-- F23: Einwilligung für Swipes, nicht vorausgewählt -->
+    <label class="einwilligung">
+      <input class="einwilligung__box" type="checkbox">
+      <span>Ich willige ein, dass mein Swipe-Verhalten gespeichert wird, damit die Vorschläge zu mir passen. <a class="ist-geplant" data-ziel="datenschutz.html" aria-disabled="true">Datenschutzerklärung</a></span>
+    </label>
+  </form>
+
+  <div class="formularseite__aktionen">
+    <button class="button button--primaer" type="submit" form="registrieren-formular">Konto erstellen</button>
+    <p class="formularseite__hinweis">Schon ein Konto? <a href="anmelden.html">Anmelden</a></p>
+  </div>
+</main>
+</body>
+</html>
