@@ -111,4 +111,5 @@ Akteure: Nutzer, Admin (Spezialisierung von Nutzer), Anbieter-Webseite (externes
 - Datenschutz ist Muss: Passwörter nur gehasht, Swipes nur mit Einwilligung speichern (Checkbox nicht vorausgewählt), Konto vollständig löschbar, SQL nur parametrisiert.
 - Design-Tokens: Primär `#E8452C`, Text `#111111`, Kartenfläche `#F5F5F4`, Rahmen `#E4E4E7`; Schriften Manrope (Überschriften) und Inter (Text); Radius 15 px.
 - Git [Vorschlag]: `main` bleibt lauffähig, Branches wie `feature/F9-swipen`, Merge per Pull Request. Build-Ausgaben (`bin/`, `obj/`) nie committen, siehe `.gitignore`.
+- Bekannte Fehler und Konzept-Abweichungen stehen in [docs/known-errors.md](docs/known-errors.md). Neue Review-Funde dort eintragen, zuerst nach Abteilung (Frontend, Backend, Übergreifend für Ablauf), darin nach Fehler und Optimierung, nach Schwere sortiert und immer mit Schwere (Kritisch, Hoch, Mittel, Niedrig). Behobene Punkte abhaken (`- [x]`) mit Commit.
 - Antworte auf Deutsch.
