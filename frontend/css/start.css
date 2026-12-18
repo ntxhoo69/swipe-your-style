@@ -43,18 +43,11 @@
   stroke: var(--farbe-primaer);
 }
 
+/* Schriftmarke, Aussehen aus .wortmarke (basis.css) */
 .start__titel {
   margin: 0;
   /* 42 px bei 390 px Breite */
   font-size: clamp(22px, 10.5vw, 42px);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-}
-
-.start__titel span {
-  color: var(--farbe-primaer);
 }
 
 .start__text {

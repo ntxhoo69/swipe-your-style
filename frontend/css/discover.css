@@ -12,8 +12,9 @@
 
 .discover__titel {
   margin: 0;
-  font-size: 24px;
-  font-weight: 700;
+  /* Schriftmarke (.wortmarke in basis.css). Skaliert mit der Breite:
+     26 px bei 342 px Inhaltsbreite wie im Mockup (390 px Bildschirm) */
+  font-size: clamp(18px, 7.6cqi, 30px);
   text-align: center;
 }
 
@@ -150,9 +151,13 @@
   text-align: left;
 }
 
+/* Name und Preis wie im Outfit-Detail (.outfit__name, .outfit__preis) */
 .karte__name {
-  font-size: 17px;
-  font-weight: 600;
+  min-width: 0;
+  font-family: var(--schrift-titel);
+  font-size: clamp(16px, 6.43cqi, 26px); /* 22 px bei 342 px Inhaltsbreite */
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 /* Outfit-Name als Link zum Outfit-Detail: unterstrichen mit Pfeil, damit er als Link erkennbar ist */
@@ -173,7 +178,7 @@
 }
 
 .karte__preis {
-  font-size: 16px;
+  font-size: clamp(14px, 5.26cqi, 21px); /* 18 px bei 342 px Inhaltsbreite */
   font-weight: 600;
   white-space: nowrap;
 }

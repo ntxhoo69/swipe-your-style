@@ -65,6 +65,7 @@
   padding: 16px clamp(16px, 6vw, 24px) 20px;
   background: var(--farbe-flaeche);
   box-shadow: 0 -6px 20px rgba(17, 17, 17, 0.2);
+  container-type: inline-size; /* Schriftgrößen relativ zur Breite (cqi) */
 }
 
 .outfit__kopf {
@@ -76,12 +77,13 @@
 
 .outfit__name {
   margin: 0;
-  font-size: 24px;
+  /* Wie der Name in Discover: 22 px bei 342 px Inhaltsbreite, skaliert mit */
+  font-size: clamp(16px, 6.43cqi, 26px);
   font-weight: 700;
 }
 
 .outfit__preis {
-  font-size: 18px;
+  font-size: clamp(14px, 5.26cqi, 21px);
   font-weight: 600;
   white-space: nowrap;
 }

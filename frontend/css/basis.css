@@ -41,6 +41,21 @@ a {
   color: var(--farbe-text);
 }
 
+/* Schriftmarke aus dem Logo (Entwurf B „Swipe-S“): „SwipeYour“ dunkel, „Style“ in der Primärfarbe.
+   Verwendung: <h1 class="wortmarke">SwipeYour<span>Style</span></h1>, Größe per font-size. */
+.wortmarke {
+  font-family: Manrope, Inter, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  white-space: nowrap;
+  color: var(--farbe-text);
+}
+
+.wortmarke span {
+  color: var(--farbe-primaer);
+}
+
 /* Buttons (auch für Links, die wie Buttons aussehen) */
 .button {
   display: flex;
