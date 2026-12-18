@@ -27,8 +27,12 @@ function gesamtpreis(outfit) {
   return outfit.teile.reduce((summe, teil) => summe + teil.preis, 0);
 }
 
+// Preis als Euro-Betrag: ganze Beträge ohne Cent ("139 €"), sonst immer zwei Stellen ("15,50 €")
+const EURO_GANZ = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const EURO_CENT = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
+
 function preisText(betrag) {
-  return betrag.toLocaleString('de-DE') + ' €';
+  return (Number.isInteger(betrag) ? EURO_GANZ : EURO_CENT).format(betrag);
 }
 
 // Alle Bilder eines Outfits: zuerst das ganze Outfit, dann die Einzelteile

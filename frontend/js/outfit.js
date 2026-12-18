@@ -1,11 +1,16 @@
 // Outfit-Detail: zeigt das Outfit aus ?id=… mit Gesamtpreis und Einzelteilen.
 
-const id = new URLSearchParams(location.search).get('id');
-const outfit = outfits.find((o) => o.id === id);
+// In einer Funktion, damit id und outfit nicht global sind:
+// daten.js und outfit.js teilen sich als klassische Skripte einen globalen Bereich.
+(() => {
+  const id = new URLSearchParams(location.search).get('id');
+  const outfit = outfits.find((o) => o.id === id);
 
-if (!outfit) {
-  document.getElementById('outfit-fehlt').hidden = false;
-} else {
+  if (!outfit) {
+    document.getElementById('outfit-fehlt').hidden = false;
+    return;
+  }
+
   document.title = outfit.name + ' – Swipe your style';
 
   const bild = document.getElementById('outfit-bild');
@@ -49,4 +54,4 @@ if (!outfit) {
   }));
 
   document.getElementById('outfit').hidden = false;
-}
+})();
