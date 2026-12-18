@@ -8,10 +8,9 @@ static class DbInitializer
             name          text        NOT NULL,
             email         text        NOT NULL,
             password_hash text        NOT NULL,
-            created_at    timestamptz NOT NULL DEFAULT now()
+            created_at    timestamp NOT NULL DEFAULT now()
         );
 
-        -- E-Mail eindeutig, ohne Rücksicht auf Groß-/Kleinschreibung
         CREATE UNIQUE INDEX IF NOT EXISTS ux_users_email ON users (lower(email));
         """;
 

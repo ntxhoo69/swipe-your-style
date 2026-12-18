@@ -19,24 +19,86 @@
 
   <h1 class="formularseite__titel">Anmelden</h1>
 
-  <!-- Platzhalter: Noch keine echte Anmeldung. Das Formular führt direkt zu Discover.
-       Die Felder haben bewusst noch kein name-Attribut, damit beim Absenden
-       nichts (vor allem kein Passwort) in der URL landet. -->
-  <form class="formularseite__formular" id="anmelden-formular" action="discover.html" method="get">
+  <!-- Die Felder haben bewusst kein name-Attribut: Falls das Script nicht läuft,
+       landet so kein Passwort in der URL oder im Request. -->
+  <form class="formularseite__formular" id="anmelden-formular" method="post">
     <label class="feld">
       E-Mail
-      <input class="feld__eingabe" type="email" placeholder="name@beispiel.de" autocomplete="email">
+      <input class="feld__eingabe" id="email" type="email" placeholder="name@beispiel.de" autocomplete="email" required>
     </label>
     <label class="feld">
       Passwort
-      <input class="feld__eingabe" type="password" placeholder="Dein Passwort" autocomplete="current-password">
+      <input class="feld__eingabe" id="password" type="password" placeholder="Dein Passwort" autocomplete="current-password" required>
     </label>
   </form>
 
   <div class="formularseite__aktionen">
+    <p class="formularseite__hinweis" id="error" role="alert" hidden></p>
     <button class="button button--primaer" type="submit" form="anmelden-formular">Anmelden</button>
     <p class="formularseite__hinweis">Noch kein Konto? <a href="registrieren.html">Registrieren</a></p>
   </div>
 </main>
+
+<script>
+  const WEITERLEITUNG = "discover.html";
+
+  const form = document.querySelector("#anmelden-formular");
+  const emailInput = document.querySelector("#email");
+  const passwordInput = document.querySelector("#password");
+  const errorText = document.querySelector("#error");
+  const button = document.querySelector('button[form="anmelden-formular"]');
+
+  function zeigeFehler(text) {
+    errorText.textContent = text;
+    errorText.hidden = false;
+  }
+
+  /*
+  // Schon eingeloggt? Dann direkt weiter.
+  async function pruefeSession() {
+    try {
+      const res = await fetch("/api/auth/me");
+      // !res.redirected: der Cookie-Login kann sonst auf eine Login-Seite umleiten
+      if (res.ok && !res.redirected) {
+        window.location.replace(WEITERLEITUNG);
+      }
+    } catch {
+      // Server nicht erreichbar: Formular einfach stehen lassen
+    }
+  }
+*/
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    errorText.hidden = true;
+    button.disabled = true;
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: emailInput.value.trim(),
+          password: passwordInput.value,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        zeigeFehler(data?.error ?? `Login fehlgeschlagen (${res.status})`);
+        passwordInput.value = "";
+        passwordInput.focus();
+        return;
+      }
+
+      window.location.assign(WEITERLEITUNG);
+    } catch {
+      zeigeFehler("Server nicht erreichbar. Bitte später erneut versuchen.");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  pruefeSession();
+</script>
 </body>
 </html>
