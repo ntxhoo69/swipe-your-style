@@ -43,13 +43,15 @@
   stroke-linejoin: round;
 }
 
+/* Aktiver Menüpunkt: Text dunkel, Symbol gefüllt in der Primärfarbe (Mockup V2) */
 .navigation__link--aktiv {
-  color: var(--farbe-primaer);
+  color: var(--farbe-text);
   font-weight: 700;
 }
 
-.navigation__link--aktiv svg .gefuellt {
+.navigation__link--aktiv svg {
   fill: var(--farbe-primaer);
+  stroke: var(--farbe-primaer);
 }
 
 /* Desktop: App als Karte in der Bildschirmmitte */

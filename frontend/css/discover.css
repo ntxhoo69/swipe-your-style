@@ -1,4 +1,4 @@
-/* Discover (Mockup „Discover“) */
+/* Discover (Mockup V2 „Discover“) */
 
 .discover {
   flex: 1;
@@ -7,6 +7,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px clamp(16px, 6vw, 24px) 20px;
+  container-type: inline-size; /* für die Kartenhöhe relativ zur Breite (cqi) */
 }
 
 .discover__titel {
@@ -16,30 +17,28 @@
   text-align: center;
 }
 
-.discover__hinweis {
-  margin: 0;
-  text-align: center;
-  text-wrap: balance;
-  font-size: 13px;
-  color: var(--farbe-text-leise);
-}
-
 /* ---------- Kartenstapel ---------- */
 
 .stapel {
   position: relative;
   flex: 1;
   min-height: 160px;
+  /* Höchstens so hoch wie im Mockup: 560 px bei 342 px Kartenbreite (Faktor 1,64).
+     Wächst auf größeren Geräten (z. B. 440 × 956) mit, statt eine Lücke zu lassen. */
+  max-height: 560px;
+  max-height: calc(100cqi * 1.64);
 }
 
+/* Karte: Bild oben, Infoleiste mit Name und Preis unten */
 .karte {
   position: absolute;
   inset: 0;
   display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1.5px solid var(--farbe-rahmen);
   border-radius: var(--radius);
-  background: var(--farbe-karte);
+  background: var(--farbe-flaeche);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -61,7 +60,7 @@
 
 .karte__bild-button {
   flex: 1;
-  min-width: 0;
+  min-height: 0;
   display: flex;
   padding: 0;
   border: 0;
@@ -69,26 +68,44 @@
   cursor: inherit;
 }
 
+/* Ganzes Bild zeigen, Ränder in der Hintergrundfarbe des Fotos (per JS gesetzt) */
 .karte__bild {
+  flex: 1;
   width: 100%;
+  min-width: 0;
+  min-height: 0;
   height: 100%;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
+  object-position: center;
+  background: var(--farbe-karte);
   display: block;
   pointer-events: none;
   -webkit-user-drag: none;
 }
 
-.karte__zaehler {
+.karte__zaehler,
+.karte__label {
   position: absolute;
   top: 12px;
-  right: 12px;
   padding: 6px 12px;
   border-radius: var(--radius);
   background: #fff;
   font-size: 13px;
-  font-weight: 700;
   pointer-events: none;
+}
+
+.karte__zaehler {
+  right: 12px;
+  font-weight: 700;
+}
+
+.karte__label {
+  left: 12px;
+  font-weight: 600;
+}
+
+.karte__label[hidden] {
+  display: none;
 }
 
 .karte__stempel {
@@ -116,28 +133,43 @@
 }
 
 .karte__info {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
+  flex: none;
+  position: relative;
+  z-index: 1;
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 16px;
   border: 0;
-  border-radius: var(--radius);
   background: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 -6px 20px rgba(17, 17, 17, 0.2);
   color: var(--farbe-text);
   font-family: inherit;
   text-align: left;
-  cursor: pointer;
 }
 
 .karte__name {
   font-size: 17px;
   font-weight: 600;
+}
+
+/* Outfit-Name als Link zum Outfit-Detail: unterstrichen mit Pfeil, damit er als Link erkennbar ist */
+.karte__link {
+  color: var(--farbe-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  -webkit-user-drag: none;
+}
+
+.karte__link::after {
+  content: " ›";
+}
+
+.karte__link:hover {
+  color: var(--farbe-primaer);
 }
 
 .karte__preis {
@@ -180,10 +212,12 @@
 
 /* ---------- Buttons Verwerfen / Merken ---------- */
 
+/* Buttons mittig im Platz unter dem Stapel */
 .aktionen {
   display: flex;
   justify-content: center;
   gap: 40px;
+  margin: auto 0;
 }
 
 .aktion {
@@ -373,8 +407,8 @@
 .vorschau__miniatur img {
   width: 56px;
   height: 56px;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 

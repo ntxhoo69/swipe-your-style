@@ -29,6 +29,7 @@
       <div class="karte karte--naechste" id="karte-naechste" aria-hidden="true">
         <img class="karte__bild" alt="">
         <span class="karte__zaehler"></span>
+        <span class="karte__label" hidden>Mal was anderes</span>
         <div class="karte__info">
           <span class="karte__name"></span>
           <span class="karte__preis"></span>
@@ -41,13 +42,15 @@
           <img class="karte__bild" alt="">
         </button>
         <span class="karte__zaehler"></span>
+        <!-- Outfit aus einem anderen Stil, damit Nutzer Neues entdecken (Empfehlungsalgorithmus) -->
+        <span class="karte__label" hidden>Mal was anderes</span>
         <span class="karte__stempel karte__stempel--merken" aria-hidden="true">Merken</span>
         <span class="karte__stempel karte__stempel--verwerfen" aria-hidden="true">Verwerfen</span>
-        <!-- Später: Link zum Outfit-Detail (F11). Bis dahin öffnet es die Bildvorschau. -->
-        <button class="karte__info" type="button">
-          <span class="karte__name"></span>
+        <!-- Outfit-Name führt zum Outfit-Detail (F11), href setzt discover.js -->
+        <div class="karte__info">
+          <a class="karte__name karte__link" draggable="false"></a>
           <span class="karte__preis"></span>
-        </button>
+        </div>
       </article>
     </section>
 
@@ -59,12 +62,11 @@
         <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
       </button>
     </div>
-    <p class="discover__hinweis">Nach links wischen = verwerfen · nach rechts = merken</p>
   </main>
 
   <nav class="navigation" aria-label="Hauptnavigation">
     <a class="navigation__link navigation__link--aktiv" href="discover.html" aria-current="page">
-      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path class="gefuellt" d="M5 10v10h14V10"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
       Discover
     </a>
     <a class="navigation__link ist-geplant" data-ziel="favoriten.html" aria-disabled="true">
@@ -97,6 +99,7 @@
     <div class="vorschau__leiste" id="vorschau-leiste"></div>
   </div>
 </div>
+<script src="js/daten.js"></script>
 <script src="js/discover.js"></script>
 </body>
 </html>
