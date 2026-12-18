@@ -1,0 +1,189 @@
+/* Outfit-Detail (Mockup V2 „Outfit-Detail“) – mobile zuerst, Referenz 390 × 844 px */
+
+.outfit {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* kleine Bildschirme: Inhalt scrollt */
+}
+
+.outfit[hidden],
+.outfit-fehlt[hidden] {
+  display: none;
+}
+
+/* Großes Outfit-Bild oben, ganz sichtbar, Ränder in der Fotofarbe */
+.outfit__buehne {
+  position: relative;
+  flex: none;
+  height: clamp(260px, 50dvh, 480px); /* 420 px bei 844 px Höhe */
+  background: var(--farbe-karte);
+}
+
+.outfit__bild {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.outfit__zurueck {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.outfit__zurueck svg,
+.button--mit-symbol svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Inhaltsbereich mit Schatten nach oben (wie die Infoleiste in Discover) */
+.outfit__inhalt {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px clamp(16px, 6vw, 24px) 20px;
+  background: var(--farbe-flaeche);
+  box-shadow: 0 -6px 20px rgba(17, 17, 17, 0.2);
+}
+
+.outfit__kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.outfit__name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.outfit__preis {
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.outfit__meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--farbe-text-leise);
+}
+
+/* ---------- Einzelteile ---------- */
+
+.teile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teile__titel {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.teile__liste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.teil {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--farbe-text);
+  text-decoration: none;
+}
+
+.teil__bild {
+  display: block;
+  width: 100%;
+  height: 96px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: var(--radius);
+  background: var(--farbe-karte);
+}
+
+.teil__marke {
+  margin-bottom: -5px;
+  font-size: 12px;
+  color: var(--farbe-text-leise);
+}
+
+.teil__name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.teil__preis {
+  margin-top: -4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ---------- Aktionen ---------- */
+
+.outfit__aktionen {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.button--mit-symbol {
+  gap: 8px;
+}
+
+/* ---------- Outfit nicht gefunden ---------- */
+
+.outfit-fehlt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.outfit-fehlt h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.outfit-fehlt p {
+  margin: 0 0 12px;
+  color: var(--farbe-text-leise);
+  line-height: 1.5;
+}

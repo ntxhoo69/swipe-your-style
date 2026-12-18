@@ -1,19 +1,7 @@
 // Discover: Outfits swipen (nur Frontend, noch ohne Backend)
 // Rechts wischen oder Herz = merken, links wischen oder ✕ = verwerfen.
 
-// Beispieldaten aus dem Mockup. Später kommen die Outfits vom Backend
-// (Empfehlungsalgorithmus, UC06). Das erste Bild ist jeweils das ganze Outfit.
-const outfits = [
-  {
-    name: 'Casual Denim Look', preis: '139 €',
-    bilder: [
-      { src: 'bilder/outfits/casual-denim-look.jpg', alt: 'Casual Denim Look' },
-      { src: 'bilder/outfits/casual-denim-crop-tshirt.jpg', alt: 'Crop T-Shirt' },
-      { src: 'bilder/outfits/casual-denim-baggy-jeans.jpg', alt: 'Baggy Jeans' },
-      { src: 'bilder/outfits/casual-denim-sneaker.jpg', alt: 'Weiße Sneaker' }
-    ]
-  }
-];
+// Die Outfits (Beispieldaten) stehen in js/daten.js.
 
 const SCHWELLE = 90;        // so weit (px) muss gewischt werden, damit es zählt
 const ANIMATION_MS = 260;   // Dauer, bis die Karte rausgeflogen ist
@@ -33,13 +21,17 @@ let fliegt = false;    // true, solange eine Karte rausfliegt
 
 const zweistellig = (zahl) => String(zahl).padStart(2, '0');
 
-// Name, Preis, Bild und Zähler in eine Karte schreiben
+// Name, Preis, Bild, Zähler und Label in eine Karte schreiben
 function karteFuellen(element, outfit, nummer) {
   const bild = element.querySelector('.karte__bild');
-  bild.src = outfit.bilder[0].src;
+  bild.src = outfit.bild.src;
+  bild.style.background = outfit.bild.hintergrund || '';
   if (element === karte) bild.alt = outfit.name;
-  element.querySelector('.karte__name').textContent = outfit.name;
-  element.querySelector('.karte__preis').textContent = outfit.preis;
+  element.querySelector('.karte__label').hidden = !outfit.malWasAnderes;
+  const name = element.querySelector('.karte__name');
+  name.textContent = outfit.name;
+  if (name.tagName === 'A') name.href = outfitLink(outfit);
+  element.querySelector('.karte__preis').textContent = preisText(gesamtpreis(outfit));
   element.querySelector('.karte__zaehler').textContent =
     zweistellig(nummer) + ' / ' + zweistellig(outfits.length);
 }
@@ -161,7 +153,7 @@ const vorschauLeiste = document.getElementById('vorschau-leiste');
 let bildIndex = 0;
 
 function vorschauZeigen() {
-  const bilder = outfits[position].bilder;
+  const bilder = outfitBilder(outfits[position]);
   const bild = bilder[bildIndex];
   vorschauBild.src = bild.src;
   vorschauBild.alt = bild.alt;
@@ -174,7 +166,7 @@ function vorschauZeigen() {
 
 function vorschauOeffnen() {
   if (bewegt || fliegt || position >= outfits.length) return;
-  const bilder = outfits[position].bilder;
+  const bilder = outfitBilder(outfits[position]);
   bildIndex = 0;
 
   // Miniaturen für alle Bilder des Outfits erzeugen
@@ -186,6 +178,7 @@ function vorschauOeffnen() {
     const img = document.createElement('img');
     img.src = bild.src;
     img.alt = '';
+    img.style.background = bild.hintergrund || '';
     button.append(img);
     button.addEventListener('click', () => { bildIndex = i; vorschauZeigen(); });
     return button;
@@ -202,13 +195,16 @@ function vorschauSchliessen() {
 }
 
 function blaettern(schritt) {
-  const anzahl = outfits[position].bilder.length;
+  const anzahl = outfitBilder(outfits[position]).length;
   bildIndex = (bildIndex + schritt + anzahl) % anzahl;
   vorschauZeigen();
 }
 
 karte.querySelector('.karte__bild-button').addEventListener('click', vorschauOeffnen);
-karte.querySelector('.karte__info').addEventListener('click', vorschauOeffnen);
+// Outfit-Name führt zum Outfit-Detail, aber nicht, wenn die Karte gerade gewischt wurde
+karte.querySelector('.karte__name').addEventListener('click', (e) => {
+  if (bewegt || fliegt) e.preventDefault();
+});
 document.getElementById('vorschau-schliessen').addEventListener('click', vorschauSchliessen);
 document.getElementById('vorschau-zurueck').addEventListener('click', () => blaettern(-1));
 document.getElementById('vorschau-weiter').addEventListener('click', () => blaettern(1));

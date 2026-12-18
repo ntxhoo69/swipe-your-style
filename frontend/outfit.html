@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outfit – Swipe your style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/outfit.css">
+</head>
+<body>
+<!-- Outfit-Detail (Mockup V2 „Outfit-Detail“, UC09, F11, F19). Welches Outfit: outfit.html?id=… -->
+<div class="app">
+  <main class="outfit" id="outfit" hidden>
+    <div class="outfit__buehne">
+      <img class="outfit__bild" id="outfit-bild" alt="">
+      <a class="outfit__zurueck" href="discover.html" aria-label="Zurück zu Discover">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+    </div>
+
+    <div class="outfit__inhalt">
+      <div class="outfit__kopf">
+        <h1 class="outfit__name" id="outfit-name"></h1>
+        <span class="outfit__preis" id="outfit-preis"></span>
+      </div>
+      <p class="outfit__meta" id="outfit-meta"></p>
+
+      <section class="teile" aria-labelledby="teile-titel">
+        <h2 class="teile__titel" id="teile-titel">Einzelteile</h2>
+        <!-- Teil-Detail (teil.html) ist noch nicht umgesetzt: Kacheln sind ausgegraut -->
+        <div class="teile__liste" id="teile-liste"></div>
+      </section>
+
+      <div class="outfit__aktionen">
+        <!-- Zum Shop: Anbieter-Link fehlt noch (F20, kommt mit dem Teil-Detail) -->
+        <a class="button button--primaer button--mit-symbol ist-geplant" aria-disabled="true" data-ziel="Anbieter-Webseite">
+          Zum Shop
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v6H4V6h6"/></svg>
+        </a>
+        <!-- Outfit merken: Favoriten (UC07) sind noch nicht umgesetzt -->
+        <button class="button button--sekundaer button--mit-symbol ist-geplant" type="button" aria-disabled="true" data-ziel="favoriten.html">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          Outfit merken
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Unbekannte oder fehlende id -->
+  <main class="outfit-fehlt" id="outfit-fehlt" hidden>
+    <h1>Outfit nicht gefunden</h1>
+    <p>Dieses Outfit gibt es nicht mehr oder der Link ist unvollständig.</p>
+    <a class="button button--primaer" href="discover.html">Zu Discover</a>
+  </main>
+</div>
+<script src="js/daten.js"></script>
+<script src="js/outfit.js"></script>
+</body>
+</html>
