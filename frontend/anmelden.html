@@ -53,20 +53,16 @@
     errorText.hidden = false;
   }
 
-  /*
-  // Schon eingeloggt? Dann direkt weiter.
   async function pruefeSession() {
     try {
       const res = await fetch("/api/auth/me");
-      // !res.redirected: der Cookie-Login kann sonst auf eine Login-Seite umleiten
       if (res.ok && !res.redirected) {
         window.location.replace(WEITERLEITUNG);
       }
     } catch {
-      // Server nicht erreichbar: Formular einfach stehen lassen
     }
   }
-*/
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     errorText.hidden = true;
